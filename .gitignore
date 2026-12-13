@@ -1,0 +1,16 @@
+# 构建产物
+build/
+
+# 本地 APK 备份
+backups/
+
+# 截图/录屏等验收素材
+shot/
+
+# 签名文件（首次构建会自动生成 debug.keystore）
+*.keystore
+*.jks
+
+local.properties
+.idea/
+*.iml
