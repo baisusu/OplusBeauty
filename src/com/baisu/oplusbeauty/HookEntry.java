@@ -459,6 +459,11 @@ public class HookEntry implements IXposedHookLoadPackage {
                                 android.app.Application app = (android.app.Application) param.args[0];
                                 Glow.installHoleRing(app.getApplicationContext());
                                 installPrefsSync(app.getApplicationContext());
+                                try {
+                                    AutoInvert.install(cl, app.getApplicationContext());
+                                } catch (Throwable t) {
+                                    log("autoinvert init failed: " + t);
+                                }
                                 log("hole ring installer scheduled");
                             } catch (Throwable t) {
                                 log("hole ring init failed: " + t);

@@ -16,9 +16,8 @@ public final class Prefs {
     public static final String PARTICLES = "particles";
     public static final String SPREAD_DP = "spread_dp";
     public static final String HOLE_SCALE = "hole_scale";
-    /** 默认态孔环位置微调（dp，可负） */
-    public static final String HOLE_DX = "hole_dx";
-    public static final String HOLE_DY = "hole_dy";
+    /** 状态栏文字按背景明暗自动反色 */
+    public static final String AUTO_INVERT = "auto_invert";
     /** 0 跟随电池 1 红 2 绿 3 黄 4 自定义 */
     public static final String COLOR_MODE = "color_mode";
     public static final String FP_RING = "fp_ring";
@@ -42,7 +41,8 @@ public final class Prefs {
     public static final boolean DEF_GLOW_ON = true;
     public static final boolean DEF_PARTICLES = true;
     public static final int DEF_SPREAD_DP = 9;
-    public static final int DEF_HOLE_SCALE = 115;
+    public static final int DEF_HOLE_SCALE = 100;
+    public static final boolean DEF_AUTO_INVERT = true;
     public static final int DEF_COLOR_MODE = 0;
     public static final boolean DEF_FP_RING = true;
     public static final int DEF_COLOR_CUSTOM = 0xFF39FF8E;

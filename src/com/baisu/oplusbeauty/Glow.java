@@ -344,11 +344,10 @@ public class Glow {
                     // 让 alpha 从 0 开始的起点刚好落在孔边缘（= 挖孔半径）
                     float scale = Prefs.i(Prefs.HOLE_SCALE, Prefs.DEF_HOLE_SCALE) / 100f;
                     float inPx = 0.8f * density;
-                    // 位置微调（dp，可负）：只挪画的位置，不动小窗，避免 relayout 卡顿
-                    float dx = Prefs.i(Prefs.HOLE_DX, 0) * density;
-                    float dy = Prefs.i(Prefs.HOLE_DY, 0) * density;
-                    Glow.draw(canvas, holeCx - ox + dx, holeCy - oy + dy, holeR + inPx, holeR + inPx,
-                            density, t, 1f, 0.8f, scale, 1f);
+                    // 孔环大小按半径缩放（100% = 正好贴住挖孔边缘），光带宽度另由 SPREAD_DP 控制
+                    float rr = (holeR + inPx) * scale;
+                    Glow.draw(canvas, holeCx - ox, holeCy - oy, rr, rr,
+                            density, t, 1f, 0.8f, 1f, 1f);
                 }
             } catch (Throwable ignored) {
             }

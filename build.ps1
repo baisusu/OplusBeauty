@@ -35,7 +35,7 @@ try {
     & "$BT\aapt2.exe" link -o build\base.apk -I $JAR `
         --manifest AndroidManifest.xml -A assets build\res.zip `
         --min-sdk-version 35 --target-sdk-version 36 `
-        --version-code 2 --version-name 0.1.1
+        --version-code 3 --version-name 0.1.2
     if ($LASTEXITCODE -ne 0) { throw 'aapt2 link failed' }
 
 

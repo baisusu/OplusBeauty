@@ -63,6 +63,12 @@ public class SettingsActivity extends Activity {
         hint(g1, "关掉即恢复系统原箭头");
 
 
+        // ---------------- 状态栏
+        LinearLayout g0 = card(root);
+        sectionTitle(g0, "状态栏");
+        switchRow(g0, "文字自动反色", "按状态栏背后画面明暗自动切换深/浅文字", Prefs.AUTO_INVERT, Prefs.DEF_AUTO_INVERT);
+        hint(g0, "浅色背景自动变深色文字，深色背景恢复白色；关掉则跟随系统判断");
+
         // ---------------- 状态栏光环
         LinearLayout g2 = card(root);
         sectionTitle(g2, "状态栏光环");
@@ -73,15 +79,9 @@ public class SettingsActivity extends Activity {
         seekRow(g2, "光带宽度", spreadVal, 4, 18, Prefs.SPREAD_DP, Prefs.DEF_SPREAD_DP, "dp");
 
         final TextView scaleVal = new TextView(this);
-        seekRow(g2, "孔环大小", scaleVal, 90, 160, Prefs.HOLE_SCALE, Prefs.DEF_HOLE_SCALE, "%");
+        seekRow(g2, "孔环大小", scaleVal, 60, 140, Prefs.HOLE_SCALE, Prefs.DEF_HOLE_SCALE, "%");
 
-        final TextView dxVal = new TextView(this);
-        seekRow(g2, "左右偏移", dxVal, -20, 20, Prefs.HOLE_DX, 0, "dp");
-        final TextView dyVal = new TextView(this);
-        seekRow(g2, "上下偏移", dyVal, -20, 20, Prefs.HOLE_DY, 0, "dp");
-
-        hint(g2, "光带越宽，外扩越明显；孔环大小跟随摄像头挖孔直径；"
-                + "偏移按 dp 微调，正值往右/往下，对上摄像头黑孔就行");
+        hint(g2, "光带越宽，外扩越明显；孔环大小按半径缩放，100% 正好贴住摄像头挖孔边缘");
 
         // ---------------- 动效节奏
         LinearLayout g2c = card(root);
@@ -393,8 +393,7 @@ public class SettingsActivity extends Activity {
             b.putBoolean(Prefs.FP_RING, sp.getBoolean(Prefs.FP_RING, Prefs.DEF_FP_RING));
             b.putInt(Prefs.SPREAD_DP, sp.getInt(Prefs.SPREAD_DP, Prefs.DEF_SPREAD_DP));
             b.putInt(Prefs.HOLE_SCALE, sp.getInt(Prefs.HOLE_SCALE, Prefs.DEF_HOLE_SCALE));
-            b.putInt(Prefs.HOLE_DX, sp.getInt(Prefs.HOLE_DX, 0));
-            b.putInt(Prefs.HOLE_DY, sp.getInt(Prefs.HOLE_DY, 0));
+            b.putBoolean(Prefs.AUTO_INVERT, sp.getBoolean(Prefs.AUTO_INVERT, Prefs.DEF_AUTO_INVERT));
             b.putBoolean(Prefs.COLOR_AUTO, sp.getBoolean(Prefs.COLOR_AUTO, Prefs.DEF_COLOR_AUTO));
             b.putInt(Prefs.COLOR_NORMAL, sp.getInt(Prefs.COLOR_NORMAL, Prefs.DEF_COLOR_NORMAL));
             b.putInt(Prefs.COLOR_CHARGING, sp.getInt(Prefs.COLOR_CHARGING, Prefs.DEF_COLOR_CHARGING));
