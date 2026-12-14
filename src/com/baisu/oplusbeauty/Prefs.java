@@ -16,6 +16,9 @@ public final class Prefs {
     public static final String PARTICLES = "particles";
     public static final String SPREAD_DP = "spread_dp";
     public static final String HOLE_SCALE = "hole_scale";
+    /** 默认态孔环位置微调（dp，可负） */
+    public static final String HOLE_DX = "hole_dx";
+    public static final String HOLE_DY = "hole_dy";
     /** 0 跟随电池 1 红 2 绿 3 黄 4 自定义 */
     public static final String COLOR_MODE = "color_mode";
     public static final String FP_RING = "fp_ring";

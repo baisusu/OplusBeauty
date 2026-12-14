@@ -75,7 +75,13 @@ public class SettingsActivity extends Activity {
         final TextView scaleVal = new TextView(this);
         seekRow(g2, "孔环大小", scaleVal, 90, 160, Prefs.HOLE_SCALE, Prefs.DEF_HOLE_SCALE, "%");
 
-        hint(g2, "光带越宽，外扩越明显；孔环大小跟随摄像头挖孔直径");
+        final TextView dxVal = new TextView(this);
+        seekRow(g2, "左右偏移", dxVal, -20, 20, Prefs.HOLE_DX, 0, "dp");
+        final TextView dyVal = new TextView(this);
+        seekRow(g2, "上下偏移", dyVal, -20, 20, Prefs.HOLE_DY, 0, "dp");
+
+        hint(g2, "光带越宽，外扩越明显；孔环大小跟随摄像头挖孔直径；"
+                + "偏移按 dp 微调，正值往右/往下，对上摄像头黑孔就行");
 
         // ---------------- 动效节奏
         LinearLayout g2c = card(root);
@@ -387,6 +393,8 @@ public class SettingsActivity extends Activity {
             b.putBoolean(Prefs.FP_RING, sp.getBoolean(Prefs.FP_RING, Prefs.DEF_FP_RING));
             b.putInt(Prefs.SPREAD_DP, sp.getInt(Prefs.SPREAD_DP, Prefs.DEF_SPREAD_DP));
             b.putInt(Prefs.HOLE_SCALE, sp.getInt(Prefs.HOLE_SCALE, Prefs.DEF_HOLE_SCALE));
+            b.putInt(Prefs.HOLE_DX, sp.getInt(Prefs.HOLE_DX, 0));
+            b.putInt(Prefs.HOLE_DY, sp.getInt(Prefs.HOLE_DY, 0));
             b.putBoolean(Prefs.COLOR_AUTO, sp.getBoolean(Prefs.COLOR_AUTO, Prefs.DEF_COLOR_AUTO));
             b.putInt(Prefs.COLOR_NORMAL, sp.getInt(Prefs.COLOR_NORMAL, Prefs.DEF_COLOR_NORMAL));
             b.putInt(Prefs.COLOR_CHARGING, sp.getInt(Prefs.COLOR_CHARGING, Prefs.DEF_COLOR_CHARGING));
