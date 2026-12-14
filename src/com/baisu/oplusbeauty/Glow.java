@@ -178,7 +178,7 @@ public class Glow {
             c.drawBitmap(m, cx - m.getWidth() / 2f, cy - m.getHeight() / 2f, pP);
         }
 
-        final int nMax = halfW <= halfH * 1.2f ? 14 : 28;
+        final int nMax = halfW <= halfH * 1.2f ? 28 : 56;
         int n = Prefs.b(Prefs.PARTICLES, Prefs.DEF_PARTICLES) ? nMax : 0;
         pP.setStyle(Paint.Style.FILL);
         pP.setColorFilter(null);
@@ -322,6 +322,12 @@ public class Glow {
             try {
                 if (!Prefs.b(Prefs.GLOW_ON, Prefs.DEF_GLOW_ON)) {
                     postInvalidateDelayed(400);
+                    return;
+                }
+                // 横屏不画：挖孔/胶囊都会换位置，默认态光圈会飘到画面中间，索性整体关掉
+                if (getResources().getConfiguration().orientation
+                        == android.content.res.Configuration.ORIENTATION_LANDSCAPE) {
+                    postInvalidateDelayed(200);
                     return;
                 }
                 float density = getResources().getDisplayMetrics().density;
